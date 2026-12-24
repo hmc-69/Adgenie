@@ -38,3 +38,13 @@ class TokenResponse(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str
+
+
+
+class RecoveryRequest(BaseModel):
+    email: EmailStr
+
+
+class PasswordResetRequest(BaseModel):
+    token: str = Field(pattern=r"^[A-Za-z0-9_-]{43}$", repr=False)
+    password: str = Field(min_length=6, max_length=100, repr=False)

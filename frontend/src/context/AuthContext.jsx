@@ -1,15 +1,23 @@
-import { useState, useEffect, useCallback } from 'react';
-import { AuthContext } from './AuthContextInstance';
-import { authAPI, setUnauthorizedHandler } from '../api/client';
+import { useState, useEffect, useCallback } from "react";
+import { AuthContext } from "./AuthContextInstance";
+import { authAPI, authMessage, setUnauthorizedHandler } from "../api/client";
+
+function checkProfile(profile) {
+  if (!Number.isInteger(profile?.id) || !profile.email || !profile.name)
+    throw new Error();
+  return profile;
+}
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(() => localStorage.getItem('adgenie_auth_token'));
+  const [token, setToken] = useState(() =>
+    localStorage.getItem("adgenie_auth_token"),
+  );
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
 
   const resetSession = useCallback(() => {
-    localStorage.removeItem('adgenie_auth_token');
+    localStorage.removeItem("adgenie_auth_token");
     setToken(null);
     setUser(null);
     setAuthError(null);
@@ -23,10 +31,10 @@ export const AuthProvider = ({ children }) => {
   // Verify and fetch user profile if token exists on application mount
   useEffect(() => {
     const initAuth = async () => {
-      const storedToken = localStorage.getItem('adgenie_auth_token');
+      const storedToken = localStorage.getItem("adgenie_auth_token");
       if (storedToken) {
         try {
-          const profile = await authAPI.getMe();
+          const profile = checkProfile(await authAPI.getMe());
           setUser(profile);
           setToken(storedToken);
         } catch {
@@ -43,19 +51,19 @@ export const AuthProvider = ({ children }) => {
     setAuthError(null);
     try {
       const data = await authAPI.login(email, password);
-      const accessToken = data.access_token;
-      localStorage.setItem('adgenie_auth_token', accessToken);
+      const accessToken = data?.access_token;
+      if (typeof accessToken !== "string" || !accessToken.trim())
+        throw new Error();
+      localStorage.setItem("adgenie_auth_token", accessToken);
       setToken(accessToken);
 
       // Fetch user profile immediately with the new token
-      const profile = await authAPI.getMe();
+      const profile = checkProfile(await authAPI.getMe());
       setUser(profile);
       return { success: true, user: profile };
     } catch (err) {
-      const message =
-        err.response?.data?.detail ||
-        (err.response?.data?.message) ||
-        'Failed to log in. Please check your credentials.';
+      resetSession();
+      const message = authMessage(err);
       setAuthError(message);
       throw new Error(message, { cause: err });
     }
@@ -65,16 +73,10 @@ export const AuthProvider = ({ children }) => {
     setAuthError(null);
     try {
       const data = await authAPI.register(name, email, password);
+      checkProfile(data);
       return { success: true, data };
     } catch (err) {
-      let message = 'Registration failed.';
-      if (err.response?.data?.detail) {
-        if (Array.isArray(err.response.data.detail)) {
-          message = err.response.data.detail.map((d) => d.msg || d.message).join(', ');
-        } else {
-          message = err.response.data.detail;
-        }
-      }
+      const message = authMessage(err);
       setAuthError(message);
       throw new Error(message, { cause: err });
     }
@@ -83,8 +85,6 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     try {
       await authAPI.logout();
-    } catch (err) {
-      console.warn('Logout notification error:', err);
     } finally {
       resetSession();
     }

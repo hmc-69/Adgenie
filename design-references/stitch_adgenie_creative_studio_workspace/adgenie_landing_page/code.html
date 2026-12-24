@@ -1,0 +1,935 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdGenie 2.0 — From a single product to an entire campaign</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C332B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DC',
+        'on-primary-container': '#061E17',
+        'secondary': '#AA351D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#640E00',
+        'tertiary': '#422824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEA',
+        'on-tertiary-container': '#2C1512',
+        'background': '#FAF9F7',
+        'on-background': '#1A1C1B',
+        'surface': '#FAF9F7',
+        'surface-dim': '#E9E8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F1',
+        'surface-container': '#EFEEEC',
+        'surface-container-high': '#E9E8E6',
+        'surface-container-highest': '#E3E2E0',
+        'on-surface': '#1A1C1B',
+        'on-surface-variant': '#424845',
+        'surface-variant': '#DEE4DF',
+        'outline': '#727975',
+        'outline-variant': '#C2C8C4',
+        'inverse-surface': '#1A1C1B',
+        'inverse-on-surface': '#FAF9F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-md-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Minimalist Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Logo Symbol + Wordmark -->
+        <a href="#top" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M7 17L12 6.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9.2 13.5H14.8" stroke="#AA351D" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">AdGenie</span>
+        </a>
+
+        <!-- Center: Anchor Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#transformation" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Product</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">How it Works</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Features</a>
+          <a href="#showcase" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Showcase</a>
+        </nav>
+
+        <!-- Right: Auth Actions + Mobile Menu Button -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../login/Login.html" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">
+            Sign In
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="../register/Register.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="text-label-lg font-label" data-design-text-token="label-lg">Get Started</span>
+          </a>
+          <button id="mobile-nav-open" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden p-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-md">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#transformation" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-surface border-b border-outline-variant">Product</a>
+          <a href="#how-it-works" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-surface border-b border-outline-variant">How it Works</a>
+          <a href="#features" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-surface border-b border-outline-variant">Features</a>
+          <a href="#showcase" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-surface border-b border-outline-variant">Showcase</a>
+          <div class="pt-gutter-sm flex items-center gap-gutter-sm">
+            <a href="../login/Login.html" class="flex-1 text-center py-gutter-sm rounded border border-outline-variant font-label text-label-lg text-on-surface">Sign In</a>
+            <a href="../register/Register.html" class="flex-1 text-center py-gutter-sm rounded bg-primary font-label text-label-lg text-on-primary">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section class="border-b border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Typography Statement -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm text-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Creative Advertising Workspace</span>
+              </div>
+
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                From a single product<br>
+                to an <span class="font-display italic text-secondary">entire campaign.</span>
+              </h1>
+
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Turn your product into on-brand advertisements, engaging videos and smarter campaigns, all in one creative workspace.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <a href="../register/Register.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  <span class="text-label-lg font-label" data-design-text-token="label-lg">Start Creating</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  <span class="text-label-lg font-label" data-design-text-token="label-lg">See How It Works</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Hero Visual Composition: Single Product -> Multi-Format Campaign -->
+            <div class="lg:col-span-7">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+                <!-- Interactive Format Switcher Bar -->
+                <div class="px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">StrideX · Velocity X2</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline" data-design-text-token="mono-sm">· Layer Composition</span>
+                  </div>
+                  <div class="flex items-center gap-1" role="tablist" aria-label="Hero format preview">
+                    <button type="button" role="tab" aria-selected="true" data-hero-mode="collection" class="hero-mode-btn px-gutter-sm py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">All Formats</button>
+                    <button type="button" role="tab" aria-selected="false" data-hero-mode="cutout" class="hero-mode-btn px-gutter-sm py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Before / After</button>
+                    <button type="button" role="tab" aria-selected="false" data-hero-mode="video" class="hero-mode-btn px-gutter-sm py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Video Timeline</button>
+                  </div>
+                </div>
+
+                <!-- Mode 1: Multi-Format Editorial Composition -->
+                <div id="hero-mode-collection" class="p-gutter-lg bg-surface-container-low grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-stretch">
+                  <!-- Source Cutout + Bounding Box -->
+                  <div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-sm flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-sm text-on-surface-variant">SOURCE ASSET</span>
+                      <span class="font-mono text-mono-sm text-primary">Cutout</span>
+                    </div>
+                    <div class="relative aspect-square bg-surface rounded-sm border border-outline-variant overflow-hidden">
+                      <img src="images/image_1.png" alt="Original StrideX running shoe product photograph" class="w-full h-full object-cover">
+                      <div class="absolute inset-3 border border-secondary pointer-events-none">
+                        <span class="absolute -top-1 -left-1 w-2 h-2 bg-surface-container-lowest border border-secondary"></span>
+                        <span class="absolute -top-1 -right-1 w-2 h-2 bg-surface-container-lowest border border-secondary"></span>
+                        <span class="absolute -bottom-1 -left-1 w-2 h-2 bg-surface-container-lowest border border-secondary"></span>
+                        <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-surface-container-lowest border border-secondary"></span>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+                      <span>X: 120 Y: 84</span>
+                      <span>PNG · Alpha</span>
+                    </div>
+                  </div>
+
+                  <!-- Vertical Story Ad -->
+                  <div class="md:col-span-4 bg-on-surface rounded-sm overflow-hidden border border-outline-variant relative aspect-[3/4] md:aspect-auto flex flex-col justify-between p-gutter-md">
+                    <img src="images/image_1.png" alt="StrideX vertical story advertisement" class="absolute inset-0 w-full h-full object-cover opacity-85">
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="font-mono text-mono-sm text-on-primary tracking-wider">STRIDEX</span>
+                      <span class="font-mono text-mono-sm text-on-primary/80">9:16 STORY</span>
+                    </div>
+                    <div class="relative z-10 bg-on-surface/75 p-gutter-sm rounded-sm border border-on-primary/20">
+                      <p class="font-display text-headline-lg text-on-primary leading-none mb-1">Run Beyond <em class="italic">Limits</em></p>
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-secondary bg-secondary px-gutter-sm py-0.5 rounded-sm">Shop Velocity X2</span>
+                    </div>
+                  </div>
+
+                  <!-- Right Stack: Social Poster + Landscape Banner -->
+                  <div class="md:col-span-4 flex flex-col gap-gutter-md">
+                    <div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-sm flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="font-mono text-mono-sm text-on-surface-variant">1:1 POSTER</span>
+                        <span class="font-mono text-mono-sm text-success">94/100</span>
+                      </div>
+                      <div class="my-gutter-xs aspect-[16/10] rounded-sm overflow-hidden border border-outline-variant relative">
+                        <img src="images/image_1.png" alt="StrideX square social poster" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 left-2 bg-surface-container-lowest/95 px-gutter-sm py-0.5 rounded-sm border border-outline-variant">
+                          <span class="font-display text-title-md text-on-surface">Carbon Plate Propulsion</span>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+                        <span>Instrument Serif</span>
+                        <span>48px</span>
+                      </div>
+                    </div>
+
+                    <div class="bg-primary text-on-primary rounded-sm p-gutter-sm flex flex-col gap-1 border border-primary">
+                      <div class="flex items-center justify-between">
+                        <span class="font-mono text-mono-sm text-primary-container">16:9 BANNER</span>
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-primary-container" aria-hidden="true"></i>
+                      </div>
+                      <p class="font-display text-title-lg text-on-primary">Built for race day.</p>
+                      <span class="font-mono text-mono-sm text-primary-container">Alignment guides locked</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode 2: Before / After Cutout Comparison -->
+                <div id="hero-mode-cutout" hidden class="p-gutter-lg bg-surface-container-low">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-sm">
+                      <span class="block font-mono text-mono-sm text-on-surface-variant mb-gutter-xs">BEFORE · ORIGINAL UPLOAD</span>
+                      <img src="images/image_1.png" alt="Original product photo" class="w-full aspect-[4/3] object-cover rounded-sm">
+                    </div>
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-sm">
+                      <span class="block font-mono text-mono-sm text-secondary mb-gutter-xs">AFTER · STUDIO COMPOSITION</span>
+                      <div class="relative aspect-[4/3] rounded-sm overflow-hidden border border-primary">
+                        <img src="images/image_1.png" alt="Composed studio advertisement" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-transparent to-transparent flex items-end p-gutter-md">
+                          <p class="font-display text-headline-sm text-on-primary">Velocity X2 · ₹12,499</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode 3: Video Timeline Preview -->
+                <div id="hero-mode-video" hidden class="p-gutter-lg bg-surface-container-low flex flex-col gap-gutter-md">
+                  <div class="aspect-video bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden relative">
+                    <img src="images/image_2.png" alt="Video preview frame" class="w-full h-full object-cover">
+                    <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm bg-surface-container-lowest/95 border border-outline-variant px-gutter-md py-gutter-xs rounded-sm flex items-center justify-between">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums">00:04.12 / 00:15.00</span>
+                      <span class="font-label text-label-sm text-on-surface">Scene 02 · Product Pan</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-4 gap-gutter-xs font-mono text-mono-sm">
+                    <div class="p-gutter-sm rounded-sm bg-primary-container text-on-primary-container border border-primary/30">01 Hook · 3s</div>
+                    <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface">02 Product · 5s</div>
+                    <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface">03 Detail · 4s</div>
+                    <div class="p-gutter-sm rounded-sm bg-secondary-container text-on-secondary-container border border-secondary/30">04 CTA · 3s</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT TRANSFORMATION SECTION (Sticky Preview + Interactive 01-05 Stages) -->
+      <section id="transformation" class="border-b border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section-lg">
+          <div class="mb-gutter-xl max-w-2xl">
+            <span class="font-mono text-mono-sm text-secondary uppercase tracking-wider" data-design-text-token="mono-sm">Transformation Sequence</span>
+            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs" data-design-text-token="display-md">
+              One product.<br>
+              <span class="font-display italic">Endless creative possibilities.</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left Interactive Steps 01-05 -->
+            <div class="lg:col-span-5 flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+              <button type="button" data-stage="1" class="stage-btn text-left py-gutter-md px-gutter-sm bg-surface-container-low flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="font-mono text-mono-md text-secondary shrink-0">01</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Upload your product</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Drop a single studio or lifestyle shot. Background removal and subject framing happen automatically.</p>
+                </div>
+              </button>
+              <button type="button" data-stage="2" class="stage-btn text-left py-gutter-md px-gutter-sm hover:bg-surface-container-low flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="font-mono text-mono-md text-on-surface-variant shrink-0">02</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Understand your brand</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Match your Brand Kit palette, serif or grotesque typography, and voice guidelines.</p>
+                </div>
+              </button>
+              <button type="button" data-stage="3" class="stage-btn text-left py-gutter-md px-gutter-sm hover:bg-surface-container-low flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="font-mono text-mono-md text-on-surface-variant shrink-0">03</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Generate creative directions</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Receive tailored headlines, calls to action, and multi-format layouts across social and display.</p>
+                </div>
+              </button>
+              <button type="button" data-stage="4" class="stage-btn text-left py-gutter-md px-gutter-sm hover:bg-surface-container-low flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="font-mono text-mono-md text-on-surface-variant shrink-0">04</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Customize your advertisement</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Move layers, refine tracking, swap backgrounds, and switch aspect ratios in one canvas.</p>
+                </div>
+              </button>
+              <button type="button" data-stage="5" class="stage-btn text-left py-gutter-md px-gutter-sm hover:bg-surface-container-low flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="font-mono text-mono-md text-on-surface-variant shrink-0">05</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Evaluate and export</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Score readability and contrast with AI Ad Critic before exporting production assets.</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Right Sticky Visual Preview -->
+            <div class="lg:col-span-7 lg:sticky lg:top-24 bg-surface border border-outline-variant rounded-md p-gutter-lg">
+              <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-outline-variant">
+                <span id="stage-badge" class="font-mono text-mono-sm text-secondary uppercase">Stage 01 — Product Ingestion</span>
+                <span id="stage-meta" class="font-mono text-mono-sm text-on-surface-variant">BeanAura · Single Origin</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                <div class="md:col-span-7">
+                  <img id="stage-img" src="images/image_3.png" alt="Product transformation stage preview" class="w-full aspect-square object-cover rounded-sm border border-outline-variant">
+                </div>
+                <div class="md:col-span-5 flex flex-col gap-gutter-md">
+                  <h4 id="stage-title" class="font-display text-headline-lg text-on-surface">Clean subject extraction.</h4>
+                  <p id="stage-desc" class="font-body text-body-md text-on-surface-variant">
+                    Your uploaded packaging photograph is isolated with crisp edge fidelity, ready for multi-aspect studio compositions.
+                  </p>
+                  <div class="p-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-sm font-mono text-mono-sm text-on-surface-variant">
+                    <span id="stage-spec">Resolution: 2400 × 2400px · Subject: 98.4% confidence</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATIVE SHOWCASE ("Made to stand out.") -->
+      <section id="showcase" class="border-b border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span class="font-mono text-mono-sm text-secondary uppercase tracking-wider" data-design-text-token="mono-sm">Creative Showcase</span>
+              <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs" data-design-text-token="display-md">
+                Made to <em class="italic">stand out.</em>
+              </h2>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Showcase categories">
+              <button type="button" data-filter="all" class="showcase-filter px-gutter-md py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">All</button>
+              <button type="button" data-filter="product" class="showcase-filter px-gutter-md py-1.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label text-label-md">Product Ads</button>
+              <button type="button" data-filter="social" class="showcase-filter px-gutter-md py-1.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label text-label-md">Social Media</button>
+              <button type="button" data-filter="video" class="showcase-filter px-gutter-md py-1.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label text-label-md">Videos</button>
+              <button type="button" data-filter="banner" class="showcase-filter px-gutter-md py-1.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label text-label-md">Banners</button>
+            </div>
+          </div>
+
+          <!-- Editorial Grid with Varying Aspect Ratios -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Item 1: Sports Footwear (3:4) -->
+            <article class="showcase-item md:col-span-4 group relative bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden cursor-pointer" data-category="product social" data-title="Run Beyond Limits" data-format="Vertical Story · 9:16" data-industry="Sports Footwear" data-img="../../images/ad_stridex_runner.jpg">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img src="images/image_1.png" alt="StrideX Run Beyond Limits" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter">
+              </div>
+              <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Run Beyond Limits</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">StrideX · Sports Footwear</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">9:16</span>
+              </div>
+            </article>
+
+            <!-- Item 2: Specialty Coffee (1:1) -->
+            <article class="showcase-item md:col-span-4 group relative bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden cursor-pointer" data-category="product social" data-title="The Morning Ritual" data-format="Square Poster · 1:1" data-industry="Specialty Coffee" data-img="../../images/ad_beanaura_coffee.jpg">
+              <div class="aspect-square overflow-hidden">
+                <img src="images/image_3.png" alt="BeanAura The Morning Ritual" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter">
+              </div>
+              <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">The Morning Ritual</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">BeanAura · Specialty Coffee</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">1:1</span>
+              </div>
+            </article>
+
+            <!-- Item 3: Skincare (3:4) -->
+            <article class="showcase-item md:col-span-4 group relative bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden cursor-pointer" data-category="social product" data-title="Naturally You" data-format="Portrait Post · 4:5" data-industry="Skincare" data-img="../../images/ad_aether_skincare.jpg">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img src="images/image_4.png" alt="Aether Naturally You" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter">
+              </div>
+              <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Naturally You</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Aether · Skincare</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">4:5</span>
+              </div>
+            </article>
+
+            <!-- Item 4: Headphones (16:9 Banner / Video) -->
+            <article class="showcase-item md:col-span-7 group relative bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden cursor-pointer" data-category="banner video" data-title="Pure Studio Acoustics" data-format="Landscape Banner &amp; 15s Video" data-industry="Consumer Audio" data-img="../../images/ad_headphones_studio.jpg">
+              <div class="aspect-[16/9] overflow-hidden">
+                <img src="images/image_2.png" alt="Headphones landscape campaign" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter">
+              </div>
+              <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Pure Studio Acoustics</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Headphones · 16:9 Video &amp; Banner</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">16:9</span>
+              </div>
+            </article>
+
+            <!-- Item 5: Fashion & Beverage Split -->
+            <article class="showcase-item md:col-span-5 group relative bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden cursor-pointer" data-category="product banner" data-title="Botanical Reserve" data-format="Square Product Plate · 1:1" data-industry="Food &amp; Beverages" data-img="../../images/ad_beverage_craft.jpg">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="images/image_5.png" alt="Botanical beverage product campaign" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter">
+              </div>
+              <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Botanical Reserve</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Craft Beverage · Product Ad</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">4:3</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE SHOWCASE ("Everything your campaign needs.") -->
+      <section id="features" class="border-b border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section-lg">
+          <div class="mb-gutter-xl">
+            <span class="font-mono text-mono-sm text-secondary uppercase tracking-wider" data-design-text-token="mono-sm">Platform Capabilities</span>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs" data-design-text-token="display-md">
+              Everything your campaign <em class="italic">needs.</em>
+            </h2>
+          </div>
+
+          <!-- Interactive Feature Tabs -->
+          <div class="flex flex-wrap gap-gutter-xs border-b border-outline-variant pb-gutter-md mb-gutter-xl" role="tablist" aria-label="Product features">
+            <button type="button" role="tab" aria-selected="true" data-feat="studio" class="feat-tab px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-md">01 Creative Studio</button>
+            <button type="button" role="tab" aria-selected="false" data-feat="brand" class="feat-tab px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">02 Brand Intelligence</button>
+            <button type="button" role="tab" aria-selected="false" data-feat="strategist" class="feat-tab px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">03 Campaign Strategist</button>
+            <button type="button" role="tab" aria-selected="false" data-feat="video" class="feat-tab px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">04 Video Studio</button>
+            <button type="button" role="tab" aria-selected="false" data-feat="critic" class="feat-tab px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">05 AI Ad Critic</button>
+            <button type="button" role="tab" aria-selected="false" data-feat="analytics" class="feat-tab px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">06 Performance Intelligence</button>
+          </div>
+
+          <!-- Feature 3 (Default Active): Interactive Creative Studio Demo -->
+          <div id="feat-studio" class="feat-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-on-surface-variant">CREATIVE STUDIO</span>
+              <h3 class="font-display text-headline-lg text-on-surface">Generate it. <em class="italic">Make it yours.</em></h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Every generated advertisement opens as an editable canvas. Test a headline change, switch aspect ratios, or swap the studio backdrop right here.
+              </p>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-on-surface">Edit Headline</span>
+                  <input id="demo-headline-input" type="text" value="Naturally You." class="rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface">Dimensions:</span>
+                  <button type="button" data-dim="aspect-[3/4] max-w-[260px]" class="dim-btn px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm">4:5 Portrait</button>
+                  <button type="button" data-dim="aspect-square max-w-[300px]" class="dim-btn px-gutter-sm py-1 rounded-sm border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm">1:1 Square</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex items-center justify-center min-h-[380px]">
+              <div id="demo-canvas-box" class="relative w-full aspect-[3/4] max-w-[260px] rounded-sm overflow-hidden border border-primary bg-on-surface transition-all duration-surface-enter">
+                <img src="images/image_4.png" alt="Interactive Creative Studio preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent flex flex-col justify-between p-gutter-md">
+                  <span class="inline-block self-start px-2 py-0.5 rounded-sm bg-on-surface/85 font-mono text-mono-sm text-on-primary tracking-widest">AETHER</span>
+                  <div>
+                    <p id="demo-headline-preview" class="font-display text-headline-lg text-on-primary leading-tight">Naturally You.</p>
+                    <span class="inline-block mt-gutter-xs px-gutter-sm py-1 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">Explore Serum</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 1: Brand Intelligence -->
+          <div id="feat-brand" hidden class="feat-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-on-surface-variant">BRAND INTELLIGENCE</span>
+              <h3 class="font-display text-headline-lg text-on-surface">Your brand, <em class="italic">understood.</em></h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Upload your guidelines, logos and product catalogues. AdGenie learns your brand identity and brings consistency to every creative.
+              </p>
+            </div>
+            <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-variant">EXTRACTED PALETTE</span>
+                <div class="flex items-center gap-gutter-sm mt-gutter-sm">
+                  <span class="w-8 h-8 rounded-sm bg-primary border border-outline-variant"></span>
+                  <span class="w-8 h-8 rounded-sm bg-secondary border border-outline-variant"></span>
+                  <span class="w-8 h-8 rounded-sm bg-surface border border-outline-variant"></span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-variant">BRAND VOICE</span>
+                <p class="font-body text-body-sm text-on-surface mt-gutter-sm">Calm, tactile, botanical precision. Avoids hyperbole.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 2: Campaign Strategist -->
+          <div id="feat-strategist" hidden class="feat-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-on-surface-variant">CAMPAIGN STRATEGIST</span>
+              <h3 class="font-display text-headline-lg text-on-surface">Start with a <em class="italic">smarter</em> strategy.</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Transform campaign objectives into structured customer personas, audience archetypes, and channel-specific creative angles.
+              </p>
+            </div>
+            <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">Persona: Urban Endurance Runner</span>
+                <span class="font-mono text-mono-sm text-primary">Bengaluru · Mumbai · Delhi</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Primary Angle: Lightweight carbon propulsion for 5AM training sessions. Recommended formats: 4:5 Portrait + 15s Reel.</p>
+            </div>
+          </div>
+
+          <!-- Feature 4: Video Studio -->
+          <div id="feat-video" hidden class="feat-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-on-surface-variant">VIDEO STUDIO</span>
+              <h3 class="font-display text-headline-lg text-on-surface">Bring your product <em class="italic">to life.</em></h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Edit individual scenes, adjust voiceover pacing, and refine overlay typography on a multi-track browser timeline.
+              </p>
+            </div>
+            <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <img src="images/image_2.png" alt="Video studio preview" class="w-full aspect-video object-cover rounded-sm border border-outline-variant">
+              <div class="grid grid-cols-3 gap-gutter-xs font-mono text-mono-sm">
+                <div class="p-gutter-xs bg-primary-container text-on-primary-container rounded-sm">Video Track · 00:15</div>
+                <div class="p-gutter-xs bg-surface-container-low border border-outline-variant rounded-sm">Subtitles · Synced</div>
+                <div class="p-gutter-xs bg-secondary-container text-on-secondary-container rounded-sm">Voiceover · EN-IN</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 5: AI Ad Critic -->
+          <div id="feat-critic" hidden class="feat-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-on-surface-variant">AI AD CRITIC</span>
+              <h3 class="font-display text-headline-lg text-on-surface">Know what works <em class="italic">before</em> you publish.</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Inspect creative quality across brand consistency, text readability, product visibility, and CTA effectiveness with before-and-after scoring.
+              </p>
+            </div>
+            <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg grid grid-cols-2 gap-gutter-md">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md">
+                <span class="font-mono text-mono-sm text-warning">BEFORE · 74/100</span>
+                <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Low CTA contrast against warm stone backdrop.</p>
+              </div>
+              <div class="bg-surface-container-lowest border border-primary rounded-sm p-gutter-md">
+                <span class="font-mono text-mono-sm text-success">AFTER · 94/100</span>
+                <p class="font-body text-body-sm text-on-surface mt-gutter-xs">Primary button contrast lifted to 7.4:1; headline hierarchy balanced.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 6: Performance Intelligence -->
+          <div id="feat-analytics" hidden class="feat-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-on-surface-variant">PERFORMANCE INTELLIGENCE</span>
+              <h3 class="font-display text-headline-lg text-on-surface">Learn from <em class="italic">every</em> campaign.</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Compare predicted CTR against observed campaign results and prioritize creative improvements backed by explainable factors.
+              </p>
+            </div>
+            <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg grid grid-cols-3 gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Predicted CTR</span>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">4.28%</p>
+              </div>
+              <div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Avg ROAS</span>
+                <p class="font-headline text-headline-md text-success tabular-nums mt-1">4.6×</p>
+              </div>
+              <div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Sample Budget</span>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">₹1,40,000</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS (4-Stage Editorial Workflow) -->
+      <section id="how-it-works" class="border-b border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section-lg">
+          <div class="mb-gutter-xl">
+            <span class="font-mono text-mono-sm text-secondary uppercase tracking-wider" data-design-text-token="mono-sm">How It Works</span>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs" data-design-text-token="display-md">
+              Four deliberate stages.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-outline-variant">
+            <div class="py-gutter-lg lg:pr-gutter-lg border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-display text-display-md text-secondary leading-none">01</span>
+              <h3 class="font-title text-title-lg text-on-surface mt-gutter-sm">Build your brand</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Upload your brand identity and product assets.</p>
+            </div>
+            <div class="py-gutter-lg lg:px-gutter-lg border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-display text-display-md text-on-surface-variant leading-none">02</span>
+              <h3 class="font-title text-title-lg text-on-surface mt-gutter-sm">Plan your campaign</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Discover audiences, strategies and creative directions.</p>
+            </div>
+            <div class="py-gutter-lg lg:px-gutter-lg border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-display text-display-md text-on-surface-variant leading-none">03</span>
+              <h3 class="font-title text-title-lg text-on-surface mt-gutter-sm">Create and customize</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Generate editable image and video advertisements.</p>
+            </div>
+            <div class="py-gutter-lg lg:pl-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-display text-display-md text-primary leading-none">04</span>
+              <h3 class="font-title text-title-lg text-on-surface mt-gutter-sm">Evaluate and improve</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Analyze creative quality and optimize campaign performance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CALL TO ACTION -->
+      <section class="bg-primary text-on-primary">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-on-primary text-balance" data-design-text-token="display-md">
+              Your next campaign<br>
+              <span class="font-display italic">starts here.</span>
+            </h2>
+            <p class="font-body text-body-lg text-primary-container max-w-prose">
+              Bring your products, ideas and brand together in one creative workspace.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="../register/Register.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="text-label-lg font-label" data-design-text-token="label-lg">Start Creating</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md items-start">
+            <img src="images/image_6.png" alt="Editorial fashion campaign" class="aspect-[3/4] w-full object-cover rounded-sm border border-on-primary/20">
+            <div class="pt-gutter-lg">
+              <img src="images/image_3.png" alt="BeanAura coffee campaign" class="aspect-[3/4] w-full object-cover rounded-sm border border-on-primary/20">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- EDITORIAL FOOTER -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-section border-b border-outline-variant">
+          <div class="md:col-span-5">
+            <p class="font-body text-body-md text-on-surface-variant max-w-sm">
+              AdGenie is an AI-powered advertising creation, campaign management, and brand intelligence platform built for modern creative teams.
+            </p>
+          </div>
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg font-body text-body-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Product</span>
+              <a href="#transformation" class="text-on-surface hover:text-secondary">Transformation</a>
+              <a href="#showcase" class="text-on-surface hover:text-secondary">Showcase</a>
+              <a href="#how-it-works" class="text-on-surface hover:text-secondary">How it Works</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Features</span>
+              <a href="#features" class="text-on-surface hover:text-secondary">Creative Studio</a>
+              <a href="#features" class="text-on-surface hover:text-secondary">Video Studio</a>
+              <a href="#features" class="text-on-surface hover:text-secondary">AI Ad Critic</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Account</span>
+              <a href="../login/Login.html" class="text-on-surface hover:text-secondary">Sign In</a>
+              <a href="../register/Register.html" class="text-on-surface hover:text-secondary">Create Account</a>
+              <a href="../forgot-password/ForgotPassword.html" class="text-on-surface hover:text-secondary">Help &amp; Support</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-end justify-between gap-gutter-md">
+          <span class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface leading-none tracking-tight">AdGenie</span>
+          <div class="flex flex-wrap items-center gap-gutter-lg font-mono text-mono-sm text-on-surface-variant">
+            <a href="#privacy" class="hover:text-on-surface">Privacy Policy</a>
+            <a href="#terms" class="hover:text-on-surface">Terms of Service</a>
+            <span>© 2026 AdGenie</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Showcase Preview Modal -->
+  <div id="showcase-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md max-w-2xl w-full overflow-hidden">
+      <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h3 id="modal-title" class="font-title text-title-md text-on-surface">Campaign</h3>
+          <p id="modal-meta" class="font-mono text-mono-sm text-on-surface-variant">Format</p>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close preview" class="p-1.5 rounded hover:bg-surface-container-low text-on-surface">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-gutter-lg bg-surface-container-low flex items-center justify-center">
+        <img id="modal-img" src alt class="max-h-[420px] w-auto rounded-sm border border-outline-variant object-contain">
+      </div>
+      <div class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between">
+        <span id="modal-industry" class="font-body text-body-sm text-on-surface-variant">Industry</span>
+        <a href="../register/Register.html" class="px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container">Customize in Studio</a>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="5092a04969882943===../../images/ad_beanaura_coffee.jpg|||5092a04969882943===../../images/ad_beanaura_coffee.jpg|||3a3b9d86a94fd12a===../../images/ad_stridex_runner.jpg|||4a5fac381a6f05ce===../../images/ad_aether_skincare.jpg|||10786945eae683e7===../../images/ad_headphones_studio.jpg">
+    // Mobile nav drawer
+    const mobileBtn = document.getElementById('mobile-nav-open');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    mobileBtn?.addEventListener('click', () => {
+      const isHidden = mobileDrawer.hidden;
+      mobileDrawer.hidden = !isHidden;
+      mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => { mobileDrawer.hidden = true; mobileBtn.setAttribute('aria-expanded', 'false'); });
+    });
+
+    // Hero mode switcher
+    document.querySelectorAll('.hero-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-hero-mode');
+        document.querySelectorAll('.hero-mode-btn').forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'hero-mode-btn px-gutter-sm py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface'
+            : 'hero-mode-btn px-gutter-sm py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface';
+        });
+        ['collection', 'cutout', 'video'].forEach((m) => {
+          const el = document.getElementById('hero-mode-' + m);
+          if (el) el.hidden = m !== mode;
+        });
+      });
+    });
+
+    // Transformation 01-05 interactive stages
+    const stages = {
+      1: { badge: 'Stage 01 — Product Ingestion', meta: 'BeanAura · Single Origin', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCI9C27yAFP6nn29moA3Ao3vG7lFRs0WRTNFJCMyd7EdW10dfx8WXvhOgqtXgoTrX9ajaj-OM7o-PZn3WdP-5peB8PoA1pgaTkFCCGxG7SP4iuidmgq9kQ-XusCYvok251r0APo2jt3cxMccqN33UF5xsXxQZCKxV4cx6b5iqWgKKq77lin2dFiVsqJmdlSvRsXL-wnzQJJ_V7iQkueqvwoYtjMbiB0gUULYIT13tVxR0sjowCB2eiRDQkS9g', title: 'Clean subject extraction.', desc: 'Your uploaded packaging photograph is isolated with crisp edge fidelity, ready for multi-aspect studio compositions.', spec: 'Resolution: 2400 × 2400px · Subject: 98.4% confidence' },
+      2: { badge: 'Stage 02 — Brand Intelligence', meta: 'BeanAura · Brand Kit', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCI9C27yAFP6nn29moA3Ao3vG7lFRs0WRTNFJCMyd7EdW10dfx8WXvhOgqtXgoTrX9ajaj-OM7o-PZn3WdP-5peB8PoA1pgaTkFCCGxG7SP4iuidmgq9kQ-XusCYvok251r0APo2jt3cxMccqN33UF5xsXxQZCKxV4cx6b5iqWgKKq77lin2dFiVsqJmdlSvRsXL-wnzQJJ_V7iQkueqvwoYtjMbiB0gUULYIT13tVxR0sjowCB2eiRDQkS9g', title: 'Identity mapped automatically.', desc: 'Color tokens, serif display typography, and warm editorial tone of voice are applied from your Brand Kit.', spec: 'Palette: #1C332B / #AA351D · Voice: Grounded & Tactile' },
+      3: { badge: 'Stage 03 — Creative Directions', meta: '3 Formats Generated', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhoQeLzJ72l-A1xWch5R0svzZh4Wq2nWKRq-MK58VbO4sovMak_VjGksVOyCQZdzoysPlJIwK8LlDBN5e5RybN3BoRnB0FsRJfnzceO7MBRNOv6XXOBVUhpPdgNKKxvT6UQtOkHlUGAePesh4IJNWNfX3MPOuC0kKVKKYCkwQUx1jJ-viQKU-tJrGc0QMhPIYucp2rkl2a0EHV85IZt5ycTisK0iyLjiCIm49IbkYwnx-G4RF-FtFLWQbl', title: 'Multi-format concepts ready.', desc: 'Portrait posts, vertical stories, and landscape banners are composed with balanced hierarchy and copy.', spec: 'Formats: 9:16 Story, 4:5 Portrait, 16:9 Banner' },
+      4: { badge: 'Stage 04 — Studio Customization', meta: 'Editable Layers', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDhfWKSW3Pm82JYldd3txwNF8mGzoGRpJ73WT3ukHKIdcwSk2uQg9iGb8L5uBQEWiGt-yuIqE3WDM9BaC_IHz-QR0HTqP1WE1-6WvWAwHvCLzN3mavte_LCbJNKCnvphv7s3An6kYRYuvieBLfFt8x9DBXWO4i6E1CHUdFAX_zvxNWbeqjQSO76JV59ZYGlz2pPftTadoEWj3Vhi8mGgRg8GjD0QJzwEUHVH-RY7kfhZxOGn0TYgX7yu4uXXQ', title: 'Refine every detail.', desc: 'Adjust headlines, reposition product cutouts, and snap elements to Swiss alignment guides.', spec: 'Font: Instrument Serif · Tracking: -0.5px' },
+      5: { badge: 'Stage 05 — Evaluate & Export', meta: 'AI Ad Critic · 96/100', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD1fp_UDXNmGG-4MZIQ8wxPdopq5TqdwjTbZrWEAc_TmDa3OM1gG3qrTQL5W7xz3EImr4-dnXw9lHNDXMZBLGw7HcOKjyo4cJ2m4VMR0CPuGD2TYGFLL5KtFFsSEH0hoftuOzK9W4GJzaE2OCpMeO2lBIwcDYXOk5qwReN61tSwhKoYcYSju72DI-OoaYvcXwyi2N0fxdVc2NimUYdPoqq_iRN5PVwYKCKa6epLiqjknSeK3GVx5UywcouNXEROwg', title: 'Verified before launch.', desc: 'Check text readability, product visibility, and contrast ratios before exporting production files.', spec: 'Readability: 98/100 · Contrast: WCAG AA Pass' }
+    };
+    document.querySelectorAll('.stage-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = stages[btn.getAttribute('data-stage')];
+        if (!s) return;
+        document.querySelectorAll('.stage-btn').forEach((b) => b.classList.remove('bg-surface-container-low'));
+        btn.classList.add('bg-surface-container-low');
+        document.getElementById('stage-badge').textContent = s.badge;
+        document.getElementById('stage-meta').textContent = s.meta;
+        document.getElementById('stage-img').src = s.img;
+        document.getElementById('stage-title').textContent = s.title;
+        document.getElementById('stage-desc').textContent = s.desc;
+        document.getElementById('stage-spec').textContent = s.spec;
+      });
+    });
+
+    // Showcase filters & modal
+    document.querySelectorAll('.showcase-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.showcase-filter').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'showcase-filter px-gutter-md py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md'
+            : 'showcase-filter px-gutter-md py-1.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        });
+        document.querySelectorAll('.showcase-item').forEach((item) => {
+          const cats = item.getAttribute('data-category') || '';
+          item.hidden = filter !== 'all' && !cats.includes(filter);
+        });
+      });
+    });
+
+    const modal = document.getElementById('showcase-modal');
+    document.querySelectorAll('.showcase-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        document.getElementById('modal-title').textContent = item.getAttribute('data-title');
+        document.getElementById('modal-meta').textContent = item.getAttribute('data-format');
+        document.getElementById('modal-industry').textContent = item.getAttribute('data-industry');
+        document.getElementById('modal-img').src = item.getAttribute('data-img');
+        modal.hidden = false;
+      });
+    });
+    document.getElementById('modal-close')?.addEventListener('click', () => { modal.hidden = true; });
+    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+
+    // Feature tabs & interactive studio demo
+    document.querySelectorAll('.feat-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-feat');
+        document.querySelectorAll('.feat-tab').forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'feat-tab px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-md'
+            : 'feat-tab px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        });
+        document.querySelectorAll('.feat-panel').forEach((p) => { p.hidden = p.id !== 'feat-' + target; });
+      });
+    });
+
+    const headlineInput = document.getElementById('demo-headline-input');
+    const headlinePreview = document.getElementById('demo-headline-preview');
+    headlineInput?.addEventListener('input', (e) => {
+      headlinePreview.textContent = e.target.value || 'Naturally You.';
+    });
+
+    document.querySelectorAll('.dim-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dim-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'dim-btn px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm'
+            : 'dim-btn px-gutter-sm py-1 rounded-sm border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm';
+        });
+        const box = document.getElementById('demo-canvas-box');
+        if (box) box.className = 'relative w-full ' + btn.getAttribute('data-dim') + ' rounded-sm overflow-hidden border border-primary bg-on-surface transition-all duration-surface-enter';
+      });
+    });
+  </script>
+
+
+</body></html>

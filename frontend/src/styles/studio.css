@@ -1,0 +1,96 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tokens.css";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+.studio {
+  @apply bg-surface text-on-surface font-body min-h-screen;
+  color-scheme: light;
+}
+.studio :where(*, *::after, *::before) {
+  border: 0 solid;
+  min-width: 0;
+}
+.studio :where(h1, h2, h3, h4, button, input) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.studio button {
+  background: transparent;
+  cursor: pointer;
+}
+.studio button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.studio a {
+  color: inherit;
+}
+.studio :where(svg, img) {
+  display: block;
+}
+.studio img {
+  max-width: 100%;
+}
+.studio [hidden] {
+  display: none !important;
+}
+.studio :focus-visible {
+  outline: 2px solid #aa351d;
+  outline-offset: 2px;
+}
+.studio section {
+  scroll-margin-top: 64px;
+}
+.studio nav a[aria-current],
+.studio nav a:hover {
+  color: #aa351d;
+}
+.studio .choice {
+  @apply border border-outline-variant text-on-surface-variant hover:border-primary aria-pressed:bg-primary aria-pressed:border-primary aria-pressed:text-on-primary;
+}
+.studio dialog {
+  max-width: min(42rem, 95vw);
+  color: inherit;
+}
+.studio #demo-headline-preview {
+  overflow-wrap: anywhere;
+}
+.studio #transformation button + button {
+  @apply border-t border-outline-variant;
+}
+.studio {
+  @tailwind utilities;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.studio) {
+    scroll-behavior: smooth;
+  }
+  .studio .enter {
+    animation: studio-enter 220ms ease-out;
+  }
+}
+@keyframes studio-enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio * {
+    transition: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .studio .account aside {
+    display: none;
+  }
+}
+@media (max-height: 800px) {
+  .studio .account main > div:nth-child(2) {
+    padding-block: 16px;
+  }
+}

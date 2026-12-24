@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — AdGenie 2.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C332B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DC',
+        'on-primary-container': '#061E17',
+        'secondary': '#AA351D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#640E00',
+        'tertiary': '#422824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEA',
+        'on-tertiary-container': '#2C1512',
+        'background': '#FAF9F7',
+        'on-background': '#1A1C1B',
+        'surface': '#FAF9F7',
+        'surface-dim': '#E9E8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F1',
+        'surface-container': '#EFEEEC',
+        'surface-container-high': '#E9E8E6',
+        'surface-container-highest': '#E3E2E0',
+        'on-surface': '#1A1C1B',
+        'on-surface-variant': '#424845',
+        'surface-variant': '#DEE4DF',
+        'outline': '#727975',
+        'outline-variant': '#C2C8C4',
+        'inverse-surface': '#1A1C1B',
+        'inverse-on-surface': '#FAF9F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-md-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left: Registration Form -->
+    <main class="lg:col-span-5 flex flex-col justify-between px-gutter-md sm:px-gutter-xl py-gutter-lg bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant">
+      <div class="flex items-center justify-between">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M7 17L12 6.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9.2 13.5H14.8" stroke="#AA351D" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-headline-sm text-on-surface">AdGenie</span>
+        </a>
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Back to home</span>
+        </a>
+      </div>
+
+      <div class="w-full max-w-sm mx-auto py-gutter-xl flex flex-col gap-gutter-md">
+        <div>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">
+            Let&#39;s create <em class="italic">something.</em>
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs text-balance" data-design-text-token="body-md">
+            Create your account and bring your first campaign to life.
+          </p>
+        </div>
+
+        <div id="reg-alert" hidden role="alert" class="p-gutter-sm rounded border border-error bg-error-container text-on-error-container flex items-start gap-gutter-sm">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="reg-alert-text" class="font-body text-body-sm"></span>
+        </div>
+
+        <div id="reg-success" hidden role="status" class="p-gutter-md rounded border border-success bg-success-container text-on-success-container flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Account created (Prototype)</span>
+          <p class="font-body text-body-sm">Welcome to AdGenie. You can now sign in with your credentials.</p>
+          <a href="../login/Login.html" class="font-label text-label-md underline mt-1">Continue to Sign In</a>
+        </div>
+
+        <form id="reg-form" class="flex flex-col gap-gutter-md" novalidate>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Full name</span>
+            <input id="reg-name" type="text" required placeholder="Hemanth Chandran" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Email address</span>
+            <input id="reg-email" type="email" required placeholder="you@studio.com" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-password" class="font-label text-label-md text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="reg-password" type="password" required placeholder="At least 8 characters" class="w-full rounded border border-outline-variant bg-surface pl-gutter-md pr-10 py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" data-toggle-target="reg-password" aria-label="Toggle password visibility" class="pw-toggle absolute right-gutter-sm p-1 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <!-- Password Strength Bar -->
+            <div class="flex items-center gap-gutter-xs pt-1">
+              <div class="flex-1 h-1 rounded-full bg-surface-container overflow-hidden">
+                <div id="pw-strength-bar" class="h-full w-0 bg-warning transition-all duration-state-change"></div>
+              </div>
+              <span id="pw-strength-label" class="font-mono text-mono-sm text-on-surface-variant">8+ chars</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-confirm" class="font-label text-label-md text-on-surface">Confirm password</label>
+            <div class="relative flex items-center">
+              <input id="reg-confirm" type="password" required placeholder="Repeat password" class="w-full rounded border border-outline-variant bg-surface pl-gutter-md pr-10 py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" data-toggle-target="reg-confirm" aria-label="Toggle confirm password visibility" class="pw-toggle absolute right-gutter-sm p-1 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-gutter-sm cursor-pointer">
+            <input id="reg-terms" type="checkbox" class="mt-0.5 rounded-sm border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-variant">I agree to the Terms of Service and Privacy Policy.</span>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span id="reg-btn-label" class="text-label-lg font-label" data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <p class="font-body text-body-sm text-on-surface-variant text-center">
+          Already have an account?
+          <a href="../login/Login.html" class="font-label text-label-md text-primary hover:text-secondary underline underline-offset-4 ml-1">Sign In</a>
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>AdGenie 2.0</span>
+        <span>Workspace Setup</span>
+      </div>
+    </main>
+
+    <!-- Right: Complementary Creative Composition -->
+    <aside class="lg:col-span-7 bg-surface p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+      <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">Studio Preview</span>
+
+      <div class="flex-1 flex items-center justify-center">
+        <div class="w-full max-w-xl grid grid-cols-12 gap-gutter-md items-center">
+          <div class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <img src="images/image_1.png" alt="Editorial fashion campaign" class="w-full aspect-[3/4] object-cover border-b border-outline-variant">
+            <div class="p-gutter-md">
+              <p class="font-display text-headline-sm text-on-surface">Autumn Tailoring</p>
+              <p class="font-mono text-mono-sm text-on-surface-variant">Fashion · 3:4 Editorial Plate</p>
+            </div>
+          </div>
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+              <img src="images/image_2.png" alt="Craft botanical beverage campaign" class="w-full aspect-square object-cover border-b border-outline-variant">
+              <div class="p-gutter-sm">
+                <p class="font-title text-title-md text-on-surface">Botanical Reserve</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant">1:1 Product Ad</p>
+              </div>
+            </div>
+            <div class="bg-primary text-on-primary rounded-md p-gutter-md">
+              <span class="font-mono text-mono-sm text-primary-container">BRAND KIT READY</span>
+              <p class="font-display text-title-lg text-on-primary mt-1">Consistent typography &amp; tone from day one.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-md font-body text-body-sm text-on-surface-variant">
+        <span>Fictional campaign examples</span>
+        <span class="font-mono text-mono-sm">Instrument Serif + Geist</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.pw-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.getAttribute('data-toggle-target'));
+        if (input) input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const regPw = document.getElementById('reg-password');
+    const bar = document.getElementById('pw-strength-bar');
+    const barLabel = document.getElementById('pw-strength-label');
+    regPw?.addEventListener('input', (e) => {
+      const val = e.target.value;
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      const widths = ['0%', '33%', '66%', '100%'];
+      const labels = ['8+ chars', 'Fair', 'Good', 'Strong'];
+      const colors = ['bg-warning', 'bg-warning', 'bg-primary', 'bg-success'];
+      bar.style.width = widths[score];
+      bar.className = 'h-full transition-all duration-state-change ' + colors[score];
+      barLabel.textContent = labels[score];
+    });
+
+    document.getElementById('reg-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pw = regPw.value;
+      const confirm = document.getElementById('reg-confirm').value;
+      const terms = document.getElementById('reg-terms').checked;
+      const alertBox = document.getElementById('reg-alert');
+      const alertText = document.getElementById('reg-alert-text');
+
+      if (!name || !email.includes('@')) {
+        alertText.textContent = 'Enter your full name and a valid email address.';
+        alertBox.hidden = false;
+        return;
+      }
+      if (pw.length < 8 || pw !== confirm) {
+        alertText.textContent = 'Passwords must be at least 8 characters and match.';
+        alertBox.hidden = false;
+        return;
+      }
+      if (!terms) {
+        alertText.textContent = 'Please accept the Terms of Service and Privacy Policy.';
+        alertBox.hidden = false;
+        return;
+      }
+      alertBox.hidden = true;
+      document.getElementById('reg-btn-label').textContent = 'Creating account...';
+      setTimeout(() => {
+        document.getElementById('reg-form').hidden = true;
+        document.getElementById('reg-success').hidden = false;
+      }, 600);
+    });
+  </script>
+
+
+</body></html>

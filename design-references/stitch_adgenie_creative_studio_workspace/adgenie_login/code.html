@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — AdGenie 2.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C332B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DC',
+        'on-primary-container': '#061E17',
+        'secondary': '#AA351D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#640E00',
+        'tertiary': '#422824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEA',
+        'on-tertiary-container': '#2C1512',
+        'background': '#FAF9F7',
+        'on-background': '#1A1C1B',
+        'surface': '#FAF9F7',
+        'surface-dim': '#E9E8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F1',
+        'surface-container': '#EFEEEC',
+        'surface-container-high': '#E9E8E6',
+        'surface-container-highest': '#E3E2E0',
+        'on-surface': '#1A1C1B',
+        'on-surface-variant': '#424845',
+        'surface-variant': '#DEE4DF',
+        'outline': '#727975',
+        'outline-variant': '#C2C8C4',
+        'inverse-surface': '#1A1C1B',
+        'inverse-on-surface': '#FAF9F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-md-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left: Form Section -->
+    <main class="lg:col-span-5 flex flex-col justify-between px-gutter-md sm:px-gutter-xl py-gutter-lg bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M7 17L12 6.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9.2 13.5H14.8" stroke="#AA351D" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-headline-sm text-on-surface">AdGenie</span>
+        </a>
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Back to home</span>
+        </a>
+      </div>
+
+      <!-- Form Container -->
+      <div class="w-full max-w-sm mx-auto py-section flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">
+            Welcome <em class="italic">back.</em>
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+            Pick up where your creativity left off.
+          </p>
+        </div>
+
+        <!-- Inline Error Alert (Hidden by default) -->
+        <div id="login-error-banner" hidden role="alert" class="p-gutter-sm rounded border border-error bg-error-container text-on-error-container flex items-start gap-gutter-sm">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="login-error-text" class="font-body text-body-sm">Invalid email or password. Please try again.</span>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Email -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</span>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="hemanth@adgenie.studio" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+          </label>
+
+          <!-- Password with Toggle -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="login-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+              <a href="../forgot-password/ForgotPassword.html" class="font-label text-label-md text-secondary hover:underline">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full rounded border border-outline-variant bg-surface pl-gutter-md pr-10 py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              <button id="toggle-login-pw" type="button" aria-label="Show password" class="absolute right-gutter-sm p-1 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span id="login-btn-label" class="text-label-lg font-label" data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <p class="font-body text-body-sm text-on-surface-variant text-center">
+          New to AdGenie?
+          <a href="../register/Register.html" class="font-label text-label-md text-primary hover:text-secondary underline underline-offset-4 ml-1">Create account</a>
+        </p>
+      </div>
+
+      <!-- Bottom Meta -->
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>AdGenie 2.0</span>
+        <span>Studio Auth</span>
+      </div>
+    </main>
+
+    <!-- Right: Curated Creative Gallery -->
+    <aside class="lg:col-span-7 bg-surface p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">Featured Campaign Artwork</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="gal-prev" type="button" aria-label="Previous campaign" class="p-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="gal-pause" type="button" aria-label="Pause gallery" class="p-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+          </button>
+          <button id="gal-next" type="button" aria-label="Next campaign" class="p-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center">
+        <div class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <div class="aspect-[4/3] bg-surface-container-low overflow-hidden border-b border-outline-variant">
+            <img id="gal-img" src="images/image_1.png" alt="StrideX campaign showcase" class="w-full h-full object-cover transition-opacity duration-surface-enter">
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="gal-title" class="font-display text-headline-lg text-on-surface">Run Beyond Limits</h2>
+              <p id="gal-cat" class="font-body text-body-sm text-on-surface-variant">StrideX · Sports Footwear · Portrait 4:5</p>
+            </div>
+            <span id="gal-index" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">01 / 03</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
+        <div class="flex items-center gap-gutter-xs" id="gal-dots">
+          <span class="w-6 h-1 rounded-full bg-primary"></span>
+          <span class="w-2 h-1 rounded-full bg-outline-variant"></span>
+          <span class="w-2 h-1 rounded-full bg-outline-variant"></span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant">Fictional campaign preview</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script data-stitch-original-script="3a3b9d86a94fd12a===../../images/ad_stridex_runner.jpg|||5092a04969882943===../../images/ad_beanaura_coffee.jpg|||4a5fac381a6f05ce===../../images/ad_aether_skincare.jpg">
+    // Password visibility toggle
+    const pwInput = document.getElementById('login-password');
+    const pwBtn = document.getElementById('toggle-login-pw');
+    pwBtn?.addEventListener('click', () => {
+      const isPw = pwInput.type === 'password';
+      pwInput.type = isPw ? 'text' : 'password';
+      pwBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+    });
+
+    // Inline form validation & loading simulation
+    const form = document.getElementById('login-form');
+    const errBanner = document.getElementById('login-error-banner');
+    const errText = document.getElementById('login-error-text');
+    const btnLabel = document.getElementById('login-btn-label');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pw = pwInput.value;
+      if (!email || !email.includes('@')) {
+        errText.textContent = 'Please enter a valid email address.';
+        errBanner.hidden = false;
+        return;
+      }
+      if (pw.length < 6) {
+        errText.textContent = 'Password must be at least 6 characters.';
+        errBanner.hidden = false;
+        return;
+      }
+      errBanner.hidden = true;
+      btnLabel.textContent = 'Signing in...';
+      setTimeout(() => { btnLabel.textContent = 'Signed in (Prototype)'; }, 700);
+    });
+
+    // Rotating gallery
+    const slides = [
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhoQeLzJ72l-A1xWch5R0svzZh4Wq2nWKRq-MK58VbO4sovMak_VjGksVOyCQZdzoysPlJIwK8LlDBN5e5RybN3BoRnB0FsRJfnzceO7MBRNOv6XXOBVUhpPdgNKKxvT6UQtOkHlUGAePesh4IJNWNfX3MPOuC0kKVKKYCkwQUx1jJ-viQKU-tJrGc0QMhPIYucp2rkl2a0EHV85IZt5ycTisK0iyLjiCIm49IbkYwnx-G4RF-FtFLWQbl', title: 'Run Beyond Limits', cat: 'StrideX · Sports Footwear · Portrait 4:5', idx: '01 / 03' },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCI9C27yAFP6nn29moA3Ao3vG7lFRs0WRTNFJCMyd7EdW10dfx8WXvhOgqtXgoTrX9ajaj-OM7o-PZn3WdP-5peB8PoA1pgaTkFCCGxG7SP4iuidmgq9kQ-XusCYvok251r0APo2jt3cxMccqN33UF5xsXxQZCKxV4cx6b5iqWgKKq77lin2dFiVsqJmdlSvRsXL-wnzQJJ_V7iQkueqvwoYtjMbiB0gUULYIT13tVxR0sjowCB2eiRDQkS9g', title: 'The Morning Ritual', cat: 'BeanAura · Specialty Coffee · Square 1:1', idx: '02 / 03' },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrDhfWKSW3Pm82JYldd3txwNF8mGzoGRpJ73WT3ukHKIdcwSk2uQg9iGb8L5uBQEWiGt-yuIqE3WDM9BaC_IHz-QR0HTqP1WE1-6WvWAwHvCLzN3mavte_LCbJNKCnvphv7s3An6kYRYuvieBLfFt8x9DBXWO4i6E1CHUdFAX_zvxNWbeqjQSO76JV59ZYGlz2pPftTadoEWj3Vhi8mGgRg8GjD0QJzwEUHVH-RY7kfhZxOGn0TYgX7yu4uXXQ', title: 'Naturally You', cat: 'Aether · Contemporary Skincare · Story 9:16', idx: '03 / 03' }
+    ];
+    let current = 0;
+    let paused = false;
+    const renderSlide = (i) => {
+      current = (i + slides.length) % slides.length;
+      const s = slides[current];
+      document.getElementById('gal-img').src = s.img;
+      document.getElementById('gal-title').textContent = s.title;
+      document.getElementById('gal-cat').textContent = s.cat;
+      document.getElementById('gal-index').textContent = s.idx;
+      const dots = document.getElementById('gal-dots').children;
+      Array.from(dots).forEach((d, idx) => {
+        d.className = idx === current ? 'w-6 h-1 rounded-full bg-primary' : 'w-2 h-1 rounded-full bg-outline-variant';
+      });
+    };
+    document.getElementById('gal-prev')?.addEventListener('click', () => renderSlide(current - 1));
+    document.getElementById('gal-next')?.addEventListener('click', () => renderSlide(current + 1));
+    document.getElementById('gal-pause')?.addEventListener('click', () => { paused = !paused; });
+    setInterval(() => { if (!paused) renderSlide(current + 1); }, 5000);
+  </script>
+
+
+</body></html>

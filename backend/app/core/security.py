@@ -19,7 +19,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return password_hasher.verify(plain_password, hashed_password)
 
 
-def create_access_token(subject: Union[str, Any], expires_delta: Optional[timedelta] = None) -> str:
+def create_access_token(subject: Union[str, Any], expires_delta: Optional[timedelta] = None, *, session_version: int = 0) -> str:
     """Create a signed JWT access token."""
     now = datetime.now(timezone.utc)
     if expires_delta:
@@ -29,6 +29,7 @@ def create_access_token(subject: Union[str, Any], expires_delta: Optional[timede
 
     to_encode = {
         "sub": str(subject),
+        "sv": session_version,
         "iat": int(now.timestamp()),
         "exp": int(expire.timestamp())
     }

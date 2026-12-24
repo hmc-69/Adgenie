@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Recovery — AdGenie 2.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C332B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DC',
+        'on-primary-container': '#061E17',
+        'secondary': '#AA351D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#640E00',
+        'tertiary': '#422824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEA',
+        'on-tertiary-container': '#2C1512',
+        'background': '#FAF9F7',
+        'on-background': '#1A1C1B',
+        'surface': '#FAF9F7',
+        'surface-dim': '#E9E8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F1',
+        'surface-container': '#EFEEEC',
+        'surface-container-high': '#E9E8E6',
+        'surface-container-highest': '#E3E2E0',
+        'on-surface': '#1A1C1B',
+        'on-surface-variant': '#424845',
+        'surface-variant': '#DEE4DF',
+        'outline': '#727975',
+        'outline-variant': '#C2C8C4',
+        'inverse-surface': '#1A1C1B',
+        'inverse-on-surface': '#FAF9F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-md-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="max-w-4xl w-full mx-auto flex items-center justify-between">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M7 17L12 6.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M9.2 13.5H14.8" stroke="#AA351D" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-display text-headline-sm text-on-surface">AdGenie</span>
+      </a>
+      <a href="../login/Login.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span>Back to login</span>
+      </a>
+    </header>
+
+    <!-- Centered Recovery Card -->
+    <main class="w-full max-w-md mx-auto bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Prototype Flow Switcher -->
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+        <span class="font-mono text-mono-sm text-on-surface-variant">PROTOTYPE FLOW</span>
+        <div class="flex items-center gap-1">
+          <button type="button" data-rec-step="request" class="rec-step-btn px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm">1. Request</button>
+          <button type="button" data-rec-step="sent" class="rec-step-btn px-gutter-sm py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-mono text-mono-sm">2. Sent</button>
+          <button type="button" data-rec-step="reset" class="rec-step-btn px-gutter-sm py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-mono text-mono-sm">3. Reset</button>
+        </div>
+      </div>
+
+      <!-- Step 1: Request Reset Link -->
+      <section id="rec-request" class="flex flex-col gap-gutter-md">
+        <div>
+          <h1 class="font-display text-display-md-mobile text-on-surface">Reset your <em class="italic">password.</em></h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+            Enter the email address associated with your AdGenie workspace.
+          </p>
+        </div>
+        <form id="rec-request-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Email address</span>
+            <input id="rec-email" type="email" required placeholder="hemanth@adgenie.studio" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="text-label-lg font-label" data-design-text-token="label-lg">Send Reset Link</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Step 2: Confirmation State -->
+      <section id="rec-sent" hidden class="flex flex-col gap-gutter-md">
+        <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+          <i data-lucide="mail-check" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2 class="font-display text-headline-lg text-on-surface">Check your inbox.</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+            Prototype simulation: if an account exists for <span id="rec-sent-email" class="font-medium text-on-surface">your email</span>, a recovery link would be prepared here. No real email was sent.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+          <button id="rec-resend" type="button" class="font-label text-label-md text-secondary hover:underline">Resend link</button>
+          <button id="rec-go-reset" type="button" class="font-label text-label-md text-primary hover:underline">Simulate link click →</button>
+        </div>
+      </section>
+
+      <!-- Step 3: New Password Form -->
+      <section id="rec-reset" hidden class="flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-display text-headline-lg text-on-surface">Set a new <em class="italic">password.</em></h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Choose a strong password of at least 8 characters.</p>
+        </div>
+        <form id="rec-reset-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">New password</span>
+            <input id="rec-new-pw" type="password" required minlength="8" placeholder="At least 8 characters" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Confirm new password</span>
+            <input id="rec-confirm-pw" type="password" required minlength="8" placeholder="Repeat password" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="text-label-lg font-label" data-design-text-token="label-lg">Update Password</span>
+          </button>
+        </form>
+        <div id="rec-updated" hidden class="p-gutter-md rounded border border-success bg-success-container text-on-success-container flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Password updated (Prototype)</span>
+          <a href="../login/Login.html" class="font-label text-label-md underline">Return to Sign In</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="max-w-4xl w-full mx-auto flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+      <span>AdGenie 2.0</span>
+      <span>Prototype Recovery Flow</span>
+    </footer>
+  </div>
+
+  <script>
+    const setRecStep = (step) => {
+      ['request', 'sent', 'reset'].forEach((s) => {
+        document.getElementById('rec-' + s).hidden = s !== step;
+      });
+      document.querySelectorAll('.rec-step-btn').forEach((b) => {
+        const active = b.getAttribute('data-rec-step') === step;
+        b.className = active
+          ? 'rec-step-btn px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm'
+          : 'rec-step-btn px-gutter-sm py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-mono text-mono-sm';
+      });
+    };
+    document.querySelectorAll('.rec-step-btn').forEach((b) => b.addEventListener('click', () => setRecStep(b.getAttribute('data-rec-step'))));
+    document.getElementById('rec-request-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('rec-email').value.trim();
+      if (email) document.getElementById('rec-sent-email').textContent = email;
+      setRecStep('sent');
+    });
+    document.getElementById('rec-go-reset')?.addEventListener('click', () => setRecStep('reset'));
+    document.getElementById('rec-reset-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('rec-reset-form').hidden = true;
+      document.getElementById('rec-updated').hidden = false;
+    });
+  </script>
+
+
+</body></html>

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Request, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -7,11 +7,14 @@ from app.database import get_db
 from app.models.user import User
 from app.schemas.auth import (
     MessageResponse,
+    RecoveryRequest,
+    PasswordResetRequest,
     TokenResponse,
     UserLoginRequest,
     UserRegisterRequest,
     UserResponse,
 )
+from app.services import recovery
 from app.services.auth_service import (
     authenticate_user,
     get_user_by_id,
@@ -52,7 +55,7 @@ def get_current_user(
         raise credentials_exception
 
     user = get_user_by_id(db, user_id=user_id)
-    if user is None:
+    if user is None or payload.get("sv", 0) != recovery.session_version(db, user_id):
         raise credentials_exception
 
     return user
@@ -85,7 +88,7 @@ def login(login_data: UserLoginRequest, db: Session = Depends(get_db)):
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    access_token = create_access_token(subject=user.id)
+    access_token = create_access_token(subject=user.id, session_version=recovery.session_version(db, user.id))
     return TokenResponse(access_token=access_token, token_type="bearer")
 
 
@@ -114,3 +117,22 @@ def logout():
     return MessageResponse(
         message="Successfully logged out. Please discard your access token on the client."
     )
+
+
+
+@router.post("/forgot-password", response_model=MessageResponse, status_code=202)
+def forgot_password(data: RecoveryRequest, request: Request, tasks: BackgroundTasks,
+                    db: Session = Depends(get_db)):
+    email = data.email.strip().lower()
+    recovery.limit("request:" + (request.client.host if request.client else "unknown"), 15)
+    recovery.limit("email:" + recovery.digest(email), 3)
+    mail = recovery.prepare_mail()
+    tasks.add_task(recovery.deliver, db.get_bind(), email, *mail)
+    return MessageResponse(message="Recovery request accepted.")
+
+
+@router.post("/reset-password", response_model=MessageResponse)
+def reset_password(data: PasswordResetRequest, request: Request, db: Session = Depends(get_db)):
+    recovery.limit("reset:" + (request.client.host if request.client else "unknown"), 30)
+    recovery.reset_password(db, data.token, data.password)
+    return MessageResponse(message="Password updated.")

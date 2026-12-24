@@ -1,116 +1,98 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context';
-import { Navbar } from './components/Navbar';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import { Login } from './pages/Login';
-import { Register } from './pages/Register';
-import { Dashboard } from './pages/Dashboard';
-import { CampaignNew } from './pages/CampaignNew';
-import { CampaignDetails } from './pages/CampaignDetails';
-import { CampaignEdit } from './pages/CampaignEdit';
-import { LandingPage } from './pages/LandingPage';
-import './App.css';
-import './brand.css';
+import { useLayoutEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+  useLocation,
+} from "react-router-dom";
+import { AuthProvider, useAuth } from "./context";
+import { Navbar } from "./components/Navbar";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { Login } from "./pages/Login";
+import { Register } from "./pages/Register";
+import { Recovery } from "./pages/Recovery";
+import { Dashboard } from "./pages/Dashboard";
+import { CampaignNew } from "./pages/CampaignNew";
+import { CampaignEdit } from "./pages/CampaignEdit";
+import { CampaignDetails } from "./pages/CampaignDetails";
+import { LandingPage } from "./pages/LandingPage";
+import "./App.css";
+import "./brand.css";
+import "./styles/studio.css";
 
-// Component to redirect authenticated users away from /login and /register
-const PublicOnlyRoute = ({ children }) => {
+function PublicLayout() {
   const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
+  const { state, pathname, hash } = useLocation();
+  useLayoutEffect(() => {
+    if (loading) return;
+    if (pathname === "/" && hash && hash !== "#top")
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash, loading]);
+  if (loading)
     return (
       <div className="auth-loading-screen">
-        <div className="auth-spinner"></div>
+        <div className="auth-spinner" />
       </div>
     );
-  }
-
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    const from = pathname === "/login" && state?.from;
+    const valid = /^\/(dashboard|campaigns\/(new|\d+(\/edit)?))\/?$/.test(
+      from?.pathname,
+    );
+    return (
+      <Navigate
+        replace
+        to={
+          valid
+            ? { pathname: from.pathname, search: from.search, hash: from.hash }
+            : "/dashboard"
+        }
+      />
+    );
   }
-
-  return children;
-};
-
-const PublicHomeRoute = () => {
-  const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
-    return <div className="auth-loading-screen"><div className="auth-spinner" /></div>;
-  }
-
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />;
-};
-
-function AppRoutes() {
   return (
-    <div className="app-layout">
-      <Navbar />
-      <main className="main-content">
-        <Routes>
-          <Route
-            path="/login"
-            element={
-              <PublicOnlyRoute>
-                <Login />
-              </PublicOnlyRoute>
-            }
-          />
-          <Route
-            path="/register"
-            element={
-              <PublicOnlyRoute>
-                <Register />
-              </PublicOnlyRoute>
-            }
-          />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/campaigns/new"
-            element={
-              <ProtectedRoute>
-                <CampaignNew />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/campaigns/:id/edit"
-            element={
-              <ProtectedRoute>
-                <CampaignEdit />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/campaigns/:id"
-            element={
-              <ProtectedRoute>
-                <CampaignDetails />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="/" element={<PublicHomeRoute />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
+    <div className="studio" key={pathname}>
+      <Outlet />
     </div>
   );
 }
 
-function App() {
+function Workspace() {
   return (
-    <Router>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
-    </Router>
+    <ProtectedRoute>
+      <div className="app-layout">
+        <Navbar />
+        <main className="main-content">
+          <Outlet />
+        </main>
+      </div>
+    </ProtectedRoute>
   );
 }
-
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<Recovery />} />
+            <Route path="/reset-password" element={<Recovery reset />} />
+          </Route>
+          <Route element={<Workspace />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/campaigns/new" element={<CampaignNew />} />
+            <Route path="/campaigns/:id/edit" element={<CampaignEdit />} />
+            <Route path="/campaigns/:id" element={<CampaignDetails />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — AdGenie 2.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C332B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DC',
+        'on-primary-container': '#061E17',
+        'secondary': '#AA351D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#640E00',
+        'tertiary': '#422824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEA',
+        'on-tertiary-container': '#2C1512',
+        'background': '#FAF9F7',
+        'on-background': '#1A1C1B',
+        'surface': '#FAF9F7',
+        'surface-dim': '#E9E8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F1',
+        'surface-container': '#EFEEEC',
+        'surface-container-high': '#E9E8E6',
+        'surface-container-highest': '#E3E2E0',
+        'on-surface': '#1A1C1B',
+        'on-surface-variant': '#424845',
+        'surface-variant': '#DEE4DF',
+        'outline': '#727975',
+        'outline-variant': '#C2C8C4',
+        'inverse-surface': '#1A1C1B',
+        'inverse-on-surface': '#FAF9F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-md-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Collapsible Left Sidebar (Desktop) -->
+    <aside id="app-sidebar" class="w-60 shrink-0 border-r border-outline-variant bg-surface-container-low flex flex-col justify-between transition-all duration-surface-enter hidden lg:flex">
+      <div class="flex flex-col">
+        <!-- Wordmark & Collapse -->
+        <div class="h-14 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M7 17L12 6L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M9 13.5H15" stroke="#AA351D" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+            <span class="sidebar-label font-display text-headline-sm text-on-surface">AdGenie</span>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" class="p-1.5 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Workspace / Brand Selector -->
+        <div class="p-gutter-md border-b border-outline-variant">
+          <label for="brand-selector" class="sidebar-label block font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider mb-1">Workspace</label>
+          <select id="brand-selector" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-1.5 text-label-md font-label text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">Studio · All Brands (3)</option>
+            <option value="stridex">StrideX · Footwear</option>
+            <option value="beanaura">BeanAura · Coffee</option>
+            <option value="aether">Aether · Skincare</option>
+          </select>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav aria-label="Workspace navigation" class="p-gutter-sm flex flex-col gap-gutter-md">
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">Workspace</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="OverviewDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">
+                  <i data-lucide="layout-dashboard" class="w-4 h-4 text-secondary shrink-0"></i>
+                  <span class="sidebar-label">Overview</span>
+                </a>
+              </li>
+              <li>
+                <a href="../brand-kit/BrandKit.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="palette" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Brand Kit</span>
+                </a>
+              </li>
+              <li>
+                <a href="#campaigns" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Campaigns</span>
+                </a>
+              </li>
+              <li>
+                <a href="#creative-studio" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="pen-tool" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Creative Studio</span>
+                </a>
+              </li>
+              <li>
+                <a href="#video-studio" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="clapperboard" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Video Studio</span>
+                </a>
+              </li>
+              <li>
+                <a href="#media-library" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Media Library</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">Intelligence</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="#ad-critic" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="scan-eye" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Ad Critic</span>
+                </a>
+              </li>
+              <li>
+                <a href="#audience-insights" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Audience Insights</span>
+                </a>
+              </li>
+              <li>
+                <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">Analytics</span>
+                </a>
+              </li>
+              <li>
+                <a href="#ai-optimization" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+                  <span class="sidebar-label">AI Optimization</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Section: Help & Support, Settings, User Profile -->
+      <div class="p-gutter-sm border-t border-outline-variant flex flex-col gap-0.5">
+        <a href="#help" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="life-buoy" class="w-4 h-4 shrink-0"></i>
+          <span class="sidebar-label">Help and Support</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+          <span class="sidebar-label">Settings</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-2 mt-1 border-t border-outline-variant">
+          <img src="images/image_1.png" alt="Hemanth Chandran" class="w-7 h-7 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="sidebar-label min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Hemanth Chandran</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant truncate">Creative Director</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Workspace navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+      <div class="relative w-64 max-w-[80vw] bg-surface-container-low border-r border-outline-variant min-h-[1024px] flex flex-col justify-between z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div>
+          <div class="h-14 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface">
+              <span class="font-display text-headline-sm text-on-surface">AdGenie</span>
+            </a>
+            <button id="mobile-drawer-close" type="button" aria-label="Close menu" class="p-1.5 rounded-sm text-on-surface-variant hover:text-on-surface">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <nav class="p-gutter-sm flex flex-col gap-gutter-md">
+            <div>
+              <p class="px-gutter-sm mb-gutter-xs font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">Workspace</p>
+              <ul class="flex flex-col gap-0.5">
+                <li><a href="OverviewDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Overview</a></li>
+                <li><a href="../brand-kit/BrandKit.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Brand Kit</a></li>
+                <li><a href="#campaigns" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Campaigns</a></li>
+                <li><a href="#creative-studio" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Creative Studio</a></li>
+                <li><a href="#video-studio" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Video Studio</a></li>
+                <li><a href="#media-library" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Media Library</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="px-gutter-sm mb-gutter-xs font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">Intelligence</p>
+              <ul class="flex flex-col gap-0.5">
+                <li><a href="#ad-critic" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Ad Critic</a></li>
+                <li><a href="#audience-insights" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Audience Insights</a></li>
+                <li><a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">Analytics</a></li>
+                <li><a href="#ai-optimization" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant font-label text-label-md">AI Optimization</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <div class="p-gutter-sm border-t border-outline-variant">
+          <a href="#help" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-on-surface-variant font-label text-label-md">Help and Support</a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-on-surface-variant font-label text-label-md">Settings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Shell Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Contextual Top Bar -->
+      <header class="h-14 px-gutter-md lg:px-gutter-lg border-b border-outline-variant bg-surface-container-lowest flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden p-1.5 rounded border border-outline-variant text-on-surface">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant min-w-0">
+            <span class="hidden sm:inline">Workspace</span>
+            <i data-lucide="chevron-right" class="hidden sm:inline w-3.5 h-3.5" aria-hidden="true"></i>
+            <span class="text-on-surface font-medium truncate">Overview</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <!-- Command Palette / Global Search Trigger -->
+          <button id="cmd-trigger" type="button" class="hidden sm:inline-flex items-center justify-between gap-gutter-lg px-gutter-sm py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant hover:border-outline text-body-sm w-60 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-xs">
+              <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Search workspace...</span>
+            </span>
+            <kbd class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-surface-container-low border border-outline-variant">⌘K</kbd>
+          </button>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative p-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            </button>
+            <div id="notif-menu" hidden class="absolute right-0 mt-2 w-80 bg-surface-container-lowest border border-outline-variant rounded-md shadow-md z-30 p-gutter-sm">
+              <div class="px-gutter-sm py-1.5 border-b border-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Notifications</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">3 new</span>
+              </div>
+              <ul class="divide-y divide-outline-variant text-body-sm">
+                <li class="px-gutter-sm py-2">
+                  <p class="text-on-surface font-medium">BeanAura video render ready</p>
+                  <p class="text-on-surface-variant text-body-sm">The Morning Ritual · 15s reel exported</p>
+                </li>
+                <li class="px-gutter-sm py-2">
+                  <p class="text-on-surface font-medium">Ad Critic feedback available</p>
+                  <p class="text-on-surface-variant text-body-sm">Run Beyond Limits scored 86/100</p>
+                </li>
+                <li class="px-gutter-sm py-2">
+                  <p class="text-on-surface font-medium">Brand document indexed</p>
+                  <p class="text-on-surface-variant text-body-sm">Aether_Guidelines_2026.pdf</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contextual Create Action -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="text-label-md font-label" data-design-text-token="label-md">Create Campaign</span>
+          </button>
+
+          <!-- User Avatar -->
+          <a href="#settings" aria-label="User profile" class="hidden sm:block shrink-0">
+            <img src="images/image_1.png" alt="Hemanth Chandran" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 px-gutter-md lg:px-gutter-lg py-gutter-lg max-w-[1400px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Editorial Greeting Header -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div>
+            <p class="font-mono text-mono-sm text-on-surface-variant mb-gutter-xs" data-design-text-token="mono-sm">WEDNESDAY, 23 DEC 2026</p>
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Good morning, <em class="italic">Hemanth</em>.
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">
+              Here&#39;s what&#39;s happening across your creative workspace.
+            </p>
+          </div>
+          <!-- Quick Actions Strip -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change">
+              <i data-lucide="megaphone" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Create Campaign</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:border-primary transition-colors duration-state-change">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5 text-secondary" aria-hidden="true"></i>
+              <span>Generate Image</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:border-primary transition-colors duration-state-change">
+              <i data-lucide="video" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+              <span>Create Video</span>
+            </button>
+            <a href="../create-brand/CreateBrand.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:border-primary transition-colors duration-state-change">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+              <span>Add Brand</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Primary Visual Section: Continue Working -->
+        <section aria-labelledby="continue-working-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="continue-working-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Continue working</h2>
+            <a href="#campaigns" class="font-label text-label-md text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1">
+              <span>All campaigns</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Campaign 1: Run Beyond Limits -->
+            <article class="campaign-card bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col" data-brand="stridex">
+              <div class="aspect-[16/10] bg-surface-container-low border-b border-outline-variant relative overflow-hidden">
+                <img src="images/image_2.png" alt="Run Beyond Limits creative thumbnail" class="w-full h-full object-cover">
+                <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest/95 border border-outline-variant font-mono text-mono-sm text-on-surface">Portrait 4:5</span>
+              </div>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                    <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Run Beyond Limits</h3>
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm shrink-0">Active</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">StrideX · Edited 18m ago</p>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                  <button type="button" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                    <i data-lucide="pen-tool" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Open Studio</span>
+                  </button>
+                  <button type="button" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Critic (86)</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Campaign 2: The Morning Ritual -->
+            <article class="campaign-card bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col" data-brand="beanaura">
+              <div class="aspect-[16/10] bg-surface-container-low border-b border-outline-variant relative overflow-hidden">
+                <img src="images/image_3.png" alt="The Morning Ritual creative thumbnail" class="w-full h-full object-cover">
+                <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest/95 border border-outline-variant font-mono text-mono-sm text-on-surface">Video 15s</span>
+              </div>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                    <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">The Morning Ritual</h3>
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Review</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">BeanAura · Edited 2h ago</p>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                  <button type="button" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                    <i data-lucide="clapperboard" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Edit Timeline</span>
+                  </button>
+                  <button type="button" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Preview</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Campaign 3: Naturally You -->
+            <article class="campaign-card bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col" data-brand="aether">
+              <div class="aspect-[16/10] bg-surface-container-low border-b border-outline-variant relative overflow-hidden">
+                <img src="images/image_4.png" alt="Naturally You creative thumbnail" class="w-full h-full object-cover">
+                <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest/95 border border-outline-variant font-mono text-mono-sm text-on-surface">Story 9:16</span>
+              </div>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Naturally You</h3>
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm shrink-0">Active</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Aether · Edited yesterday</p>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                  <button type="button" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                    <i data-lucide="pen-tool" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Open Studio</span>
+                  </button>
+                  <button type="button" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Critic (96)</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Campaign 4: New Year Fitness Sale -->
+            <article class="campaign-card bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col" data-brand="stridex">
+              <div class="aspect-[16/10] bg-surface-container-low border-b border-outline-variant relative overflow-hidden">
+                <img src="images/image_5.png" alt="New Year Fitness Sale creative thumbnail" class="w-full h-full object-cover">
+                <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest/95 border border-outline-variant font-mono text-mono-sm text-on-surface">Banner 16:9</span>
+              </div>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">New Year Fitness Sale</h3>
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0">Draft</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">StrideX · Edited 3d ago</p>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                  <button type="button" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                    <i data-lucide="pen-tool" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Resume Draft</span>
+                  </button>
+                  <button type="button" aria-label="More actions" class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Performance Overview Strip (Rule-Divided Metrics) -->
+        <section aria-labelledby="perf-overview-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md">
+          <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+            <h2 id="perf-overview-heading" class="font-title text-title-md text-on-surface">Performance overview</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Last 30 days · Sample analytics</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Active campaigns</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">5</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">+2 this month</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Generated creatives</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">48</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">34 img · 14 vid</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Total impressions</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">12.4L</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">+18.4%</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Average CTR</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">3.84%</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">+0.62%</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Conversions</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">4,190</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">₹3,42,000 rev</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Avg creative quality</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">91<span class="text-body-sm text-on-surface-variant">/100</span></span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">+4 pts</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Campaign Performance Chart + AI Recommendations & Activity -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left: Interactive Campaign Performance Chart -->
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Campaign performance</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Comparing StrideX vs. BeanAura</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="inline-flex rounded border border-outline-variant p-0.5 bg-surface-container-low">
+                  <button type="button" class="metric-btn px-gutter-sm py-1 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm border border-outline-variant" data-metric="ctr">CTR</button>
+                  <button type="button" class="metric-btn px-gutter-sm py-1 rounded-sm text-on-surface-variant font-label text-label-sm hover:text-on-surface" data-metric="roas">ROAS</button>
+                </div>
+                <select id="date-range-select" aria-label="Date range" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-1 text-label-sm font-label text-on-surface">
+                  <option value="30d">Last 30 days</option>
+                  <option value="7d">Last 7 days</option>
+                  <option value="90d">Last 90 days</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Clean SVG Line Chart -->
+            <div class="w-full pt-gutter-sm">
+              <svg viewBox="0 0 600 200" class="w-full h-48 overflow-visible" role="img" aria-label="Campaign CTR trend chart">
+                <line x1="0" y1="40" x2="600" y2="40" stroke="#E3E2E0" stroke-width="1"></line>
+                <line x1="0" y1="90" x2="600" y2="90" stroke="#E3E2E0" stroke-width="1"></line>
+                <line x1="0" y1="140" x2="600" y2="140" stroke="#E3E2E0" stroke-width="1"></line>
+                <line x1="0" y1="180" x2="600" y2="180" stroke="#C2C8C4" stroke-width="1"></line>
+                <path id="chart-line-1" d="M 0 140 C 80 130, 120 100, 200 95 C 280 90, 340 60, 420 55 C 500 50, 540 35, 600 28" fill="none" stroke="#1C332B" stroke-width="2"></path>
+                <path id="chart-line-2" d="M 0 155 C 80 148, 120 135, 200 120 C 280 108, 340 112, 420 90 C 500 72, 540 68, 600 62" fill="none" stroke="#AA351D" stroke-width="2" stroke-dasharray="4 3"></path>
+              </svg>
+              <div id="chart-x-labels" class="flex items-center justify-between pt-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                <span>Nov 24</span>
+                <span>Dec 01</span>
+                <span>Dec 08</span>
+                <span>Dec 15</span>
+                <span>Dec 23</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-md font-body text-body-sm text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-0.5 bg-primary inline-block"></span> Run Beyond Limits (<span id="legend-val-1">4.28%</span>)</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-0.5 bg-secondary inline-block"></span> The Morning Ritual (<span id="legend-val-2">3.62%</span>)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: AI Recommendations & Recent Activity + Job Status -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- AI Recommendations -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                  <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI Recommendations</h2>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">4 suggestions</span>
+              </div>
+              <ul class="divide-y divide-outline-variant">
+                <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface">Improve CTA readability</p>
+                    <p class="font-body text-body-sm text-on-surface-variant text-balance">Run Beyond Limits · 4:5 portrait crop contrast is low.</p>
+                  </div>
+                  <button type="button" class="rec-action shrink-0 px-gutter-sm py-1 rounded border border-outline-variant font-label text-label-sm text-primary hover:bg-surface-container-low">Apply Fix</button>
+                </li>
+                <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface">Review underperforming campaign</p>
+                    <p class="font-body text-body-sm text-on-surface-variant text-balance">New Year Fitness Sale · CTR dropped 0.4% this week.</p>
+                  </div>
+                  <button type="button" class="rec-action shrink-0 px-gutter-sm py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">Review</button>
+                </li>
+                <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface">Complete brand profile</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">BeanAura is missing restricted marketing claims.</p>
+                  </div>
+                  <a href="../brand-details/BrandDetails.html" class="shrink-0 px-gutter-sm py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">Open Kit</a>
+                </li>
+                <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface">Continue unfinished ad</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">The Morning Ritual · End-card typography pending.</p>
+                  </div>
+                  <button type="button" class="rec-action shrink-0 px-gutter-sm py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">Resume</button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Generation Job Status & Recent Activity -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant">Activity &amp; Generation Jobs</h2>
+              <!-- Active Job -->
+              <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">StrideX Carousel Set · 4 variations</span>
+                  <span class="font-mono text-mono-sm text-primary">75%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
+              <ul class="divide-y divide-outline-variant">
+                <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                    <span class="font-body text-body-sm text-on-surface truncate">Video render completed · The Morning Ritual</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">14m ago</span>
+                </li>
+                <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <i data-lucide="scan-eye" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                    <span class="font-body text-body-sm text-on-surface truncate">Ad Critic scored Naturally You (96/100)</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">2h ago</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="cmd-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-start justify-center pt-24 px-gutter-md" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-lg">
+      <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center gap-gutter-sm">
+        <i data-lucide="search" class="w-4 h-4 text-on-surface-variant"></i>
+        <input id="cmd-input" type="text" placeholder="Jump to campaign, brand, or studio tool..." class="w-full border-0 bg-transparent text-body-md text-on-surface focus:ring-0 p-0">
+        <button id="cmd-close" type="button" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">ESC</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-1 text-body-sm">
+        <p class="px-gutter-sm py-1 font-mono text-mono-sm text-on-surface-variant">Quick Actions</p>
+        <a href="../brand-kit/BrandKit.html" class="w-full text-left px-gutter-sm py-2 rounded hover:bg-surface-container-low flex items-center justify-between text-on-surface">
+          <span>Open Brand Kit</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">B</span>
+        </a>
+        <a href="../create-brand/CreateBrand.html" class="w-full text-left px-gutter-sm py-2 rounded hover:bg-surface-container-low flex items-center justify-between text-on-surface">
+          <span>Create New Brand</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">N</span>
+        </a>
+        <a href="../brand-details/BrandDetails.html" class="w-full text-left px-gutter-sm py-2 rounded hover:bg-surface-container-low flex items-center justify-between text-on-surface">
+          <span>Search Brand Knowledge (StrideX)</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">K</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Brand filter
+    const brandSelector = document.getElementById('brand-selector');
+    brandSelector?.addEventListener('change', (e) => {
+      const val = e.target.value;
+      document.querySelectorAll('.campaign-card').forEach((card) => {
+        card.hidden = val !== 'all' && card.getAttribute('data-brand') !== val;
+      });
+    });
+
+    // Mobile drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    mobileMenuBtn?.addEventListener('click', () => { mobileDrawer.hidden = false; });
+    mobileClose?.addEventListener('click', () => { mobileDrawer.hidden = true; });
+    mobileBackdrop?.addEventListener('click', () => { mobileDrawer.hidden = true; });
+
+    // Notifications popover
+    const notifBtn = document.getElementById('notif-btn');
+    const notifMenu = document.getElementById('notif-menu');
+    notifBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = notifMenu.hidden;
+      notifMenu.hidden = !open;
+      notifBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      if (notifMenu && !notifMenu.hidden) {
+        notifMenu.hidden = true;
+        notifBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Command palette
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdTrigger = document.getElementById('cmd-trigger');
+    const cmdClose = document.getElementById('cmd-close');
+    const cmdInput = document.getElementById('cmd-input');
+    const openCmd = () => { if (cmdModal) { cmdModal.hidden = false; cmdInput?.focus(); } };
+    const closeCmd = () => { if (cmdModal) cmdModal.hidden = true; };
+    cmdTrigger?.addEventListener('click', openCmd);
+    cmdClose?.addEventListener('click', closeCmd);
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') closeCmd();
+    });
+
+    // Sidebar collapse
+    const sidebar = document.getElementById('app-sidebar');
+    const collapseBtn = document.getElementById('collapse-sidebar-btn');
+    collapseBtn?.addEventListener('click', () => {
+      sidebar.classList.toggle('w-60');
+      sidebar.classList.toggle('w-16');
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden'));
+    });
+
+    // Metric & date switcher
+    const legend1 = document.getElementById('legend-val-1');
+    const legend2 = document.getElementById('legend-val-2');
+    document.querySelectorAll('.metric-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.metric-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'metric-btn px-gutter-sm py-1 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm border border-outline-variant'
+            : 'metric-btn px-gutter-sm py-1 rounded-sm text-on-surface-variant font-label text-label-sm hover:text-on-surface';
+        });
+        const line1 = document.getElementById('chart-line-1');
+        const isRoas = btn.dataset.metric === 'roas';
+        if (line1) {
+          line1.setAttribute('d', isRoas
+            ? 'M 0 150 C 80 120, 120 110, 200 85 C 280 70, 340 45, 420 40 C 500 32, 540 25, 600 18'
+            : 'M 0 140 C 80 130, 120 100, 200 95 C 280 90, 340 60, 420 55 C 500 50, 540 35, 600 28');
+        }
+        if (legend1 && legend2) {
+          legend1.textContent = isRoas ? '4.8x' : '4.28%';
+          legend2.textContent = isRoas ? '3.9x' : '3.62%';
+        }
+      });
+    });
+
+    // AI recommendation inline feedback
+    document.querySelectorAll('.rec-action').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Applied';
+        btn.classList.add('bg-success-container', 'text-on-success-container', 'border-success');
+      });
+    });
+  </script>
+
+
+</body></html>
